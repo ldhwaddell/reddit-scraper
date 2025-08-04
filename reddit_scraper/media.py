@@ -13,10 +13,11 @@ from selenium.webdriver.common.by import By
 from .utils import retry
 
 # Set up logger
-logger = logging.basicConfig(
+logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(name)-8s %(levelname)-8s [%(funcName)s:%(lineno)d] %(message)s",
 )
+logger = logging.getLogger(__name__)
 
 
 class MediaScraper:
@@ -69,7 +70,17 @@ class MediaScraper:
 
         :return: The list of URLs containing media from the gallery
         """
-        gallery_carousel = self.driver.find_element(By.TAG_NAME, "gallery-carousel")
+        try:
+            # Wait for gallery carousel to load
+            from selenium.webdriver.support.ui import WebDriverWait
+            from selenium.webdriver.support import expected_conditions as EC
+            
+            gallery_carousel = WebDriverWait(self.driver, 10).until(
+                EC.presence_of_element_located((By.TAG_NAME, "gallery-carousel"))
+            )
+        except Exception as e:
+            logging.warning(f"Gallery carousel not found or failed to load: {e}")
+            return None
 
         if not gallery_carousel:
             return None

@@ -12,15 +12,16 @@ from selenium.common.exceptions import (
     TimeoutException,
 )
 
-from utils import scroll_page
+from .utils import scroll_page
 
 import time
 
 # Set up logger
-logger = logging.basicConfig(
+logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(name)-8s %(levelname)-8s [%(funcName)s:%(lineno)d] %(message)s",
 )
+logger = logging.getLogger(__name__)
 
 
 class CommentScraper:
